@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p><a href = "@Url.action("CnlCreate")" class=" = "btn btn - primary">Them moi</a></p>
+<table class="table">
+    <tr>
+        <th>
+            Ten may
+        </th>
+        <th>
+            Gia
+        </th>
+        <th>
+            Trang thai
+        </th>
+        <th>
+            Anh
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @item.CnlComName
+            </td>
+            <td>
+                @item.CnlComPrice
+            </td>
+            <td>
+                @(item.CnlComStatus ? "Con hang" : "Het hang")
+            </td>
+            <td>
+                <img src="@item.CnlComImage" width="100" /> 
+            </td>
+            <td>
+                <a href="@Url.Action("CnlEdit", new { id = item.CnlComId })" class="btn btn - warning">Sua</a>
+                <a href="@Url.Action("CnlDetails", new { id = item.CnlComId })" class="btn btn - info">Xem chi tiet</a>
+                <a href="@Url.Action("CnlDelete", new { id = item.CnlComId })" class="btn btn - danger">Xoa</a>
+        </tr>   
+    }
+</table>
